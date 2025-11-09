@@ -1,0 +1,268 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Information</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            List About
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="card-box pb-10 mb-4">
+        <div class="h5 py-3 px-3 mb-0 d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Team Members</h3>
+            <div class="d-flex align-items-center">
+                <a href="" class="btn btn-outline-secondary mr-2">
+                    <i class="bi bi-arrow-clockwise mr-1"></i>Restore
+                </a>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+                    <i class="bi bi-plus-circle mr-1"></i> Add
+                </button>
+            </div>
+        </div>
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>#</th>
+                    <th class="table-plus">Name</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th class="datatable-nosort">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in members %}
+                <tr>
+                    <th></th>
+                    <th>{{ forloop.counter }}</th>
+                    <td class="table-plus">
+                        <div class="name-avatar d-flex align-items-center">
+                            <div class="avatar mr-2 flex-shrink-0">
+                                {% if member.image %}
+                                <img src="{{ member.image.url }}" width="60" height="60" class="rounded-circle">
+                                {% else %}
+                                <img src="{% static 'images/default-user.jpg' %}" width="60" height="60"
+                                    class="rounded-circle">
+                                {% endif %}
+                            </div>
+                            <div class="txt">
+                                <div class="weight-600">{{ member.name }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ member.position }}</td>
+                    <td>
+                        {% if member.status %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#viewModal{{ member.id }}"
+                                data-color="#26ee23">
+                                <i class="icon-copy dw dw-eye"></i>
+                            </a>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#editModal{{ member.id }}"
+                                data-color="#265ed7">
+                                <i class="icon-copy dw dw-edit2"></i>
+                            </a>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                data-color="#e95959">
+                                <i class="icon-copy dw dw-delete-3"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <!-- ADD MODAL -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addModalLabel">Add New Member</h5>
+                        <button type="button" class="btn btn-light btn-md" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="id_name">Name</label>
+                                    {{ form.name }}
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="id_position">Position</label>
+                                    {{ form.position }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="id_image">Image</label>
+                                    {{ form.image }}
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="id_bio">Bio</label>
+                                    {{ form.bio }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label for="id_status">Status</label>
+                            {{ form.status }}
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End ADD MODAL -->
+
+    <!-- VIEW MODAL -->
+    {% for member in members %}
+    <div class="modal fade" id="viewModal{{ member.id }}" tabindex="-1" aria-labelledby="viewModalLabel{{ member.id }}"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">View Member</h5>
+                    <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Name:</strong> {{ member.name }}</p>
+                    <p><strong>Position:</strong> {{ member.position }}</p>
+                    <p><strong>Status:</strong>
+                        {% if member.status %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </p>
+                    <p><strong>Bio:</strong><br>{{ member.bio }}</p>
+                    <p><strong>Image:</strong><br>
+                        {% if member.image %}
+                        <img src="{{ member.image.url }}" width="100" class="img-thumbnail">
+                        {% else %}
+                        <img src="{% static 'images/default-user.jpg' %}" width="100" class="img-thumbnail">
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <!--End VIEW MODAL -->
+
+    <!-- EDIT MODAL -->
+    {% for member in members %}
+    <div class="modal fade" id="editModal{{ member.id }}" tabindex="-1" aria-labelledby="editModalLabel{{ member.id }}"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form method="POST" enctype="multipart/form-data" action="{% url 'edit_team_member' member.id %}">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Member</h5>
+                        <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group mb-2">
+                            <label>Name</label>
+                            <input type="text" name="name" value="{{ member.name }}" class="form-control" required>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Position</label>
+                            <input type="text" name="position" value="{{ member.position }}" class="form-control"
+                                required>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Bio</label>
+                            <textarea name="bio" rows="3" class="form-control">{{ member.bio }}</textarea>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Image</label>
+                            <input type="file" name="image" class="form-control">
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="status" {% if member.status %}checked{% endif %}>
+                            <label class="form-check-label">Active</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-success">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <!-- End EDIT MODAL -->
+
+    <!-- DELETE MODAL -->
+    <div class="modal fade" id="deleteModal{{ member.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ member.id }}"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirm Delete</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Are you sure you want to delete <strong>{{ member.name }}</strong>?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End DELETE MODAL -->
+
+</div>
+
+
+
+{% endblock %}

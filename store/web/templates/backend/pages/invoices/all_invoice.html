@@ -1,0 +1,68 @@
+{% extends 'backend/base.html' %}
+{% load mymath %}
+{% load static %}
+
+{% block content %}
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="title">
+                <h4>Invoice</h4>
+            </div>
+            <nav aria-label="breadcrumb" role="navigation">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        List Invoices
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Simple Datatable start -->
+<div class="card-box mb-30">
+    <div class="pd-20">
+        <h4 class="text-blue h4">Order Invoice </h4>
+        <p class="mb-0">
+
+        </p>
+    </div>
+    <div class="pb-20 ">
+        <table class="table  table-stripe table-hover nowrap ">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th class="table-plus datatable-nosort">Invoice #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th class="datatable-nosort">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="table-plus pl-20">SHOPMAX {{ order.id }}</td>
+                    <td>{{ order.first_name }} {{ order.last_name }}</td>
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+                    <td>${{ order.total_amount }}</td>
+                    <td>
+                        <a href="{% url 'invoice_detail' order.id %}" data-color="#26ee23"><i
+                                class="icon-copy dw dw-eye mr-3"></i></a>
+                        <a href="" onclick="return confirm('Are you sure?')" data-color="#e95959"><i
+                                class="icon-copy dw dw-delete-3"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- Simple Datatable End -->
+
+{% endblock %}

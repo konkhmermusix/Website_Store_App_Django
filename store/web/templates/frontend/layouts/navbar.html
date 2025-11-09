@@ -1,0 +1,100 @@
+{% load static %}
+{% load tz %}
+
+{% load static %}
+<div class="site-navbar bg-white py-2">
+    <div class="search-wrap">
+        <div class="container">
+            <a href="#" class="search-close js-search-close"><span class="icon-close2"></span></a>
+            <form action="{% url 'search_product' %}" method="get">
+                <input type="text" name="q" class="form-control" placeholder="Search keyword and hit enter...">
+            </form>
+        </div>
+    </div>
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+            <!-- Logo -->
+            <div class="logo">
+                <div class="site-logo">
+                    <a href="{% url 'homepage' %}" class="js-logo-clone">ShopMax</a>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <div class="main-nav d-none d-lg-block">
+                <nav class="site-navigation text-right text-md-center" role="navigation">
+                    <ul class="site-menu js-clone-nav d-none d-lg-block">
+                        <li class="{% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'homepage' %}active{% endif %}">
+                            <a href="{% url 'homepage' %}">Home</a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'shop' %}active{% endif %}">
+                            <a href="{% url 'shop' %}">Shop</a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'catalogue' %}active{% endif %}">
+                            <a href="{% url 'catalogue' %}">Catalogue</a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'newarrival' %}active{% endif %}">
+                            <a href="{% url 'newarrival' %}">New Arrivals</a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'aboutus' %}active{% endif %}">
+                            <a href="{% url 'aboutus' %}">About Us</a>
+                        </li>
+                        <li class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                            <a href="{% url 'contact' %}">Contact</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <!-- Icons (Search, Cart) -->
+            <div class="icons d-flex align-items-center">
+                <a href="#" class="icons-btn d-inline-block js-search-open mr-2"><span class="icon-search"></span></a>
+                <a href="{% url 'cart' %}" class="icons-btn d-inline-block bag mr-3">
+                    <span class="icon-shopping-bag"></span>
+                    <span class="number">{{ request.session.cart|length|default:"0" }}</span>
+                </a>
+
+                <!-- Authentication Buttons -->
+                {% if user.is_authenticated %}
+                <div class="dropdown d-flex align-items-center">
+                    <a href="#" class=" text-dark" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <img src="{{ user.profile.image.url }}"
+                            onerror="this.onerror=null; this.src='{% static 'vendors/images/default.png' %}';"
+                            alt="Profile" class="rounded-circle mr-2" width="42" height="42"
+                            style="object-fit: cover; border: 1px solid #ccc;" />
+                        {{ user.first_name }} {{ user.last_name }}
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        <div>
+                            <a class="dropdown-item" href="{% url 'profile_user' %}">Profile</a>
+                        </div>
+                        <div>
+                            <a class="dropdown-item" href="{% url 'setting_user' %}">Settings</a>
+                        </div>
+                        <div>
+                            <a class="dropdown-item" href="{% url 'user_order_history' %}">Order History</a>
+                        </div>
+                        <div>
+                            <div class="dropdown-divider"></div>
+                        </div>
+                        <div class="buttom-top">
+                            <a class="dropdown-item" href="{% url 'logout_user' %}">Logout</a>
+                        </div>
+
+                    </div>
+                </div>
+                {% else %}
+                <div class="align-items-center justify-content-center text-center">
+                    <a href="{% url 'login_user' %}"
+                        class="btn btn-sm justify-content-center text-center mt-3">Login</a>
+                    <!-- <a href=""
+                        class="btn btn-sm ml-2 justify-content-center text-center p-3">Register</a> -->
+                </div>
+                {% endif %}
+                <!-- Mobile Menu Toggle -->
+                <a href="#" class="site-menu-toggle js-menu-toggle ml-3 d-inline-block d-lg-none">
+                    <span class="icon-menu"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

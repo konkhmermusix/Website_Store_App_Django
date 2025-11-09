@@ -1,0 +1,156 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Discover The Collections -->
+<div class="site-section">
+    <div class="container">
+        <div class="title-section mb-5">
+            <h2 class="text-uppercase"><span class="d-block">Discover</span> The Collections</h2>
+        </div>
+        <div class="row align-items-stretch">
+            {% for category in categories %}
+            <div class="col-lg-3">
+                <div class="product-item sm-height mb-4 bg-gray">
+                    <a href="{% url 'shop_by_category' category.id %}" class="product-category">
+                        {{ category.name }}<span>{{ category.product_count }}items</span>
+                    </a>
+                    {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid">
+                    {% else %}
+                    <img src="{% static 'images/default_category.png' %}" alt="Default Image" class="img-fluid">
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- End Discover The Collections -->
+
+<!-- Popular Products -->
+<div class="site-section">
+    <div class="container">
+        <div class="row">
+            <div class="title-section mb-5 col-12">
+                <h2 class="text-uppercase">Popular Products</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for product in products %}
+            <div class="col-lg-4 col-md-6 item-entry mb-4">
+
+                <a href="{% url 'detail' id=product.id %}" class="product-item md-height bg-gray d-block">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="{% static 'default.png' %}" alt="Default Image">
+                    {% endif %}
+                </a>
+                <h2 class="item-title"><a href="{% url 'detail' id=product.id %}">{{ product.name }}</a></h2>
+                <strong class="item-price">${{ product.selling_price }}</strong>
+                <strong class="item-price"><del>${{ product.original_price }}</del></strong>
+                <div class="star-rating">
+                    {% with avg=product.avg_rating|default:0 %}
+                    {% for i in "12345" %}
+                    {% if forloop.counter <= avg %} <span class="text-warning">&#9733;</span> {# full star ★ #}
+                        {% else %}
+                        <span class="text-muted">&#9734;</span> {# empty star ☆ #}
+                        {% endif %}
+                        {% endfor %}
+                        {% endwith %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- end Popular Products -->
+
+<!-- Most Rated -->
+<div class="site-section">
+    <div class="container">
+        <div class="row">
+            <div class="title-section text-center mb-2 col-12">
+                <h2 class="text-uppercase">Most Rated</h2>
+            </div>
+        </div>
+        <div class="row">
+            {% for most_rated in most_rateds %}
+            <div class="col-lg-4 col-md-6 item-entry mb-4">
+                <div class="item-entry ">
+                    <a href="{% url 'detail' id=most_rated.id %}" class="product-item md-height bg-gray d-block">
+                        {% if most_rated.image %}
+                        <img src="{{ most_rated.image.url }}" alt="{{ most_rated.name }}" class="img-fluid">
+                        {% else %}
+                        <img src="{% static 'default.png' %}" alt="Default Image" class="img-fluid">
+                        {% endif %}
+                    </a>
+                    <h2 class="item-title h6"><a href="{% url 'detail' id=most_rated.id %}">{{ most_rated.name }}</a>
+                    </h2>
+                    <strong class="item-price">${{ most_rated.selling_price }}</strong>
+                    <strong class="item-price"><del>${{ most_rated.original_price }}</del></strong>
+                    <div class="star-rating">
+                        {% with avg=most_rated.avg_rating|default:0 %}
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= avg %} <span class="text-warning">&#9733;</span> {# full star ★ #}
+                            {% else %}
+                            <span class="text-muted">&#9734;</span> {# empty star ☆ #}
+                            {% endif %}
+                            {% endfor %}
+                            {% endwith %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- End Most Rated -->
+
+<!-- Banner Footer -->
+<div id="bannerCarousel" class="carousel slide" data-ride="carousel" data-interval="5000">
+    <div class="carousel-inner">
+        {% for bnn in banner %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="position-absolute w-100 h-100" style="top:0; left:0; z-index:10;"
+                onclick="$('#bannerCarousel').carousel('next')"></div>
+            <div class="site-blocks-cover inner-page" data-aos="fade">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 ml-auto order-md-2 align-self-start">
+                            <div class="site-block-cover-content">
+                                {% if bnn.subtitle %}
+                                <h2 class="sub-title">{{ bnn.subtitle }}</h2>
+                                {% endif %}
+                                <h1>{{ bnn.title }}</h1>
+                                <p><a href="{{ bnn.link }}" class="btn btn-black rounded-0">
+                                        {{ bnn.button_text }}</a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 order-1 align-self-end">
+                            {% if bnn.image %}
+                            <img src="{{ bnn.image.url }}" alt="{{ bnn.title }}" class="img-fluid">
+                            {% else %}
+                            <img src="{% static 'images/default-bnn.jpg' %}" alt="Default" class="img-fluid">
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <a class="carousel-control-prev" href="#bannerCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#bannerCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+    </a>
+</div>
+<!-- End Banner Footer -->
+
+{% endblock %}

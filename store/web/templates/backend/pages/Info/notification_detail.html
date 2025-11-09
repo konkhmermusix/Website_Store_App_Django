@@ -1,0 +1,56 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="min-height-200px mb-4">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Notification</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Message Notification
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card-box shadow border-0">
+        <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+                <img src="{{ user.profile.image.url }}"
+                    onerror="this.onerror=null; this.src='{% static 'vendors/images/default.png' %}';" alt="Profile"
+                    class="rounded-circle mr-3" width="50" height="50"
+                    style="object-fit: cover; border: 1px solid #ccc;" />
+                <div>
+                    <h5 class="mb-0">{{ request.user.first_name }} {{ request.user.last_name }}</h5>
+                    <small class="text-muted">Sent {{ notification.created_at|timesince }} ago</small>
+                </div>
+            </div>
+
+            <hr class="my-3">
+
+            <h4 class="card-title text-primary">{{ notification.title }}</h4>
+            <p class="card-text">{{ notification.message }}</p>
+
+            <div class="mt-4 d-flex gap-3">
+                {% if notification.link %}
+                <a href="{% url 'list_order' %}" class="btn btn-sm btn-outline-primary mr-3">Go to Related Page</a>
+                {% endif %}
+                <a href="{% url 'dashboard' %}" class="btn btn-sm btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

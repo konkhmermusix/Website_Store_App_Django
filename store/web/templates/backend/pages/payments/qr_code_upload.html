@@ -1,0 +1,23 @@
+{% extends "backend/base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>QR Code Uploads</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="qr_file" class="form-label">Upload QR Code Image</label>
+        <input type="file" class="form-control" id="qr_file" name="qr_file" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+{% if messages %}
+<ul>
+    {% for message in messages %}
+    <li class="alert alert-{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

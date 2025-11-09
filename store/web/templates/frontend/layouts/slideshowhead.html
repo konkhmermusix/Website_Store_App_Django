@@ -1,0 +1,46 @@
+{% load static %}
+
+<div id="bannerCarousel" class="carousel slide" data-ride="carousel" data-interval="5000">
+    <div class="carousel-inner">
+
+        {% for banner in banners %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="position-absolute w-100 h-100" style="top:0; left:0; z-index:10;"
+                onclick="$('#bannerCarousel').carousel('next')"></div>
+            <div class="site-blocks-cover inner-page" data-aos="fade">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 ml-auto order-md-2 align-self-start">
+                            <div class="site-block-cover-content">
+                                {% if banner.subtitle %}
+                                <h2 class="sub-title">{{ banner.subtitle }}</h2>
+                                {% endif %}
+                                <p>{{ banner.title }}</p>
+                                <p><a href="{{ banner.link }}" class="btn btn-black rounded-0">
+                                        {{ banner.button_text }}</a></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 order-1 align-self-end">
+                            {% if banner.image %}
+                            <img src="{{ banner.image.url }}" alt="{{ banner.title }}" class="img-fluid">
+                            {% else %}
+                            <img src="{% static 'images/default-banner.jpg' %}" alt="Default" class="img-fluid">
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Controls -->
+    <a class="carousel-control-prev" href="#bannerCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#bannerCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+    </a>
+</div>

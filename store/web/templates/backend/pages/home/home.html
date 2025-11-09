@@ -1,0 +1,432 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Dashboard</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Dayly Statics
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="row pb-10">
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ order_today|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Orders Today</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#00eccf">
+                            <i class="bi bi-calendar-check" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">
+                            {{ total_orders_check|default:"0" }}
+                        </div>
+                        <div class="font-14 text-secondary weight-500">Not Yet Checked</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#00eccf">
+                            <i class="bi bi-bag-check" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ total_products_sold|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Total Products Sold</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#ff5b5b">
+                            <i class="bi bi-basket3" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">${{ total_revenue_today|floatformat:2 }}</div>
+                        <div class="font-14 text-secondary weight-500">Revenue Today</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#09cc06">
+                            <i class="bi bi-currency-dollar" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ users_logged_in_today|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Users Login Today</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#ffc107">
+                            <i class="bi bi-people" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ total_users|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Total Users</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#17a2b8">
+                            <i class="bi bi-bar-chart" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ total_subscribe|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Total Subcriber</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#17a2b8">
+                            <i class="bi bi-bell" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-6 mb-20">
+            <div class="card-box height-100-p widget-style3">
+                <div class="d-flex flex-wrap">
+                    <div class="widget-data">
+                        <div class="weight-700 font-24 text-dark">{{ total_productporst|default:"0" }}</div>
+                        <div class="font-14 text-secondary weight-500">Product Post</div>
+                    </div>
+                    <div class="widget-icon">
+                        <div class="icon" data-color="#09cc06">
+                            <i class="bi bi-currency-dollar" style="font-size: 24px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row pb-10">
+        <div class="col-md-8 mb-20">
+            <div class="card-box height-100-p pd-20">
+                <div class="d-flex flex-wrap justify-content-between align-items-center pb-0 pb-md-3">
+                    <div class="h5 mb-md-0">Category Sales Overview</div>
+                    <div class="form-group mb-md-0">
+                        <select id="time-range" class="form-control form-control-sm selectpicker">
+                            <option value="7">Last Week</option>
+                            <option value="30">Last Month</option>
+                            <option value="180">Last 6 Months</option>
+                            <option value="365">Last 1 Year</option>
+                        </select>
+
+                    </div>
+                </div>
+                <canvas id="sales-overview-chart" height="100"></canvas>
+                <!-- <canvas id="sales-overview-chart"></canvas> -->
+            </div>
+        </div>
+        <div class="col-md-4 mb-20">
+            <div class="card-box min-height-200px pd-20 mb-20" data-bgcolor="#455a64">
+                <div class="d-flex justify-content-between pb-20 text-white">
+                    <div class="icon h1 text-white">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                    </div>
+                    <div class="font-14 text-right">
+                        <div><i class="icon-copy ion-arrow-up-c"></i> {{ growth }}%</div>
+                        <div class="font-12">Since last month</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-end">
+                    <div class="text-white">
+                        <div class="font-14">Orders</div>
+                        <div class="font-24 weight-500">{{ order_count }}</div>
+                    </div>
+                    <div class="max-width-150">
+                        <div id="orders-chart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-box min-height-200px pd-20" data-bgcolor="#265ed7">
+                <div class="d-flex justify-content-between pb-20 text-white">
+                    <div class="icon h1 text-white">
+                        <i class="fa fa-dollar-sign" aria-hidden="true"></i>
+                    </div>
+                    <div class="font-14 text-right">
+                        <div><i class="icon-copy ion-arrow-up-c"></i> {{ growth }}%</div>
+                        <div class="font-12">Since last month</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-end">
+                    <div class="text-white">
+                        <div class="font-14">Revenue</div>
+                        <div class="font-24 weight-500">${{ total_revenue|floatformat:2 }}</div>
+                    </div>
+                    <div class="max-width-150">
+                        <div id="revenue-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6 col-md-6 mb-20">
+            <div class="card-box height-100-p pd-20 min-height-200px">
+                <div class="d-flex justify-content-between pb-10">
+                    <div class="h5 mb-0">Top Selling Products</div>
+                </div>
+                <div class="product-list">
+                    <ul>
+                        {% for product in top_products %}
+                        <li class="d-flex align-items-center justify-content-between">
+                            <div class="product-avatar d-flex align-items-center pr-2">
+                                <div class="avatar mr-2 flex-shrink-0">
+                                    {% if product.image %}
+                                    <img src="{{ product.image }}" class="border-radius-10 box-shadow" width="50"
+                                        height="50">
+                                    {% else %}
+                                    <img src="{% static 'images/default-product.jpg' %}"
+                                        class="border-radius-10 box-shadow" width="50" height="50">
+                                    {% endif %}
+                                </div>
+                                <div class="txt">
+                                    <div class="font-14 weight-600">{{ product.name }}</div>
+                                    <div class="font-12 weight-500" data-color="#b2b1b6">
+                                        - {{ product.total_quantity }} sold
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cta flex-shrink-0">
+                                <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                    data-bs-target="#viewModal{{ product.id }}">View</a>
+                            </div>
+                        </li>
+
+                        <!-- ✅ Modal នេះត្រូវដាក់ក្នុង loop -->
+                        <div class="modal fade" id="viewModal{{ product.id }}" tabindex="-1"
+                            aria-labelledby="viewModalLabel{{ product.id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="viewModalLabel{{ product.id }}">Top Selling Product
+                                            Detail</h5>
+                                        <button type="button" class="btn btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-4 text-center">
+                                                {% if product.image %}
+                                                <img src="{{ product.image }}" class="img-fluid rounded"
+                                                    alt="Product Image">
+                                                {% else %}
+                                                <img src="{% static 'images/default-product.jpg' %}"
+                                                    class="img-fluid rounded" alt="Default">
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-md-8">
+                                                <p><strong>Name:</strong> {{ product.name }}</p>
+                                                <p><strong>Price:</strong> ${{ product.selling_price|floatformat:2 }}
+                                                </p>
+                                                <p><strong>Quantity Sold:</strong> {{ product.total_quantity }}</p>
+                                                <p><strong>Description:</strong> {{ product.description|safe }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% empty %}
+                        <li>No products found</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6 mb-20">
+            <div class="card-box height-100-p pd-20 min-height-200px">
+                <div class="d-flex justify-content-between pb-10">
+                    <div class="h5 mb-0">Top Customer Reviews</div>
+                </div>
+                <div class="product-list">
+                    <ul>
+                        {% for review in top_reviews %}
+                        <li class="d-flex align-items-center justify-content-between">
+                            <div class="product-avatar d-flex align-items-center pr-2">
+                                <div class="avatar mr-2 flex-shrink-0">
+                                    {% if review.image %}
+                                    <img src="{{ review.image.url }}" class="border-radius-10 box-shadow" width="50"
+                                        height="50">
+                                    {% else %}
+                                    <img src="{% static 'images/default-product.jpg' %}"
+                                        class="border-radius-10 box-shadow" width="50" height="50">
+                                    {% endif %}
+                                </div>
+                                <div class="txt">
+                                    <div class="font-14 weight-600">{{ review.name }}</div>
+                                    <div class="font-12 weight-500" data-color="#b2b1b6">
+                                        - Rating: {{ review.average_rating }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cta flex-shrink-0">
+                                <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                    data-bs-target="#viewModal{{ review.id }}">View</a>
+                            </div>
+                        </li>
+                        <!-- ✅ Modal នេះត្រូវដាក់ក្នុង loop -->
+                        <div class="modal fade" id="viewModal{{ review.id }}" tabindex="-1"
+                            aria-labelledby="viewModalLabel{{ review.id }}" aria-hidden="true">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="viewModalLabel{{ review.id }}">Top Customer Review
+                                            Detail</h5>
+                                        <button type="button" class="btn btn-close" data-bs-dismiss="modal"
+                                            aria-label="Close">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <p><strong>Name:</strong> {{ review.name }}</p>
+                                                <p><strong>Price:</strong> ${{ review.selling_price|floatformat:2 }}
+                                                </p>
+                                                <p><strong>Quantity Sold:</strong> {{ review.total_quantity }}</p>
+                                                <p><strong>Description:</strong> {{ review.description|safe }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary"
+                                            data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        {% empty %}
+                        <li>No Customer found</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    function fetchSalesOverview(days) {
+        fetch(`/dashboard/?chart=sales_overview&days=${days}`, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+            .then(res => res.json())
+            .then(data => updateSalesChart(data));
+    }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const select = document.getElementById('time-range');
+
+        fetchSalesOverview(select.value);
+
+        select.addEventListener('change', function () {
+            fetchSalesOverview(this.value);
+        });
+
+        function fetchSalesOverview(days) {
+            fetch(`/dashboard/?chart=sales_overview&days=${days}`, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+                .then(res => res.json())
+                .then(data => updateSalesChart(data));
+        }
+
+        function updateSalesChart(data) {
+            const ctx = document.getElementById('sales-overview-chart').getContext('2d');
+            if (window.salesChart) window.salesChart.destroy();
+
+            window.salesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Total Sold by Category',
+                        data: data.values,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Manage Users</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Customer List
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-box pb-10 mb-4">
+        <div class="h5 py-3 px-3 mb-0 d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Customer</h3>
+        </div>
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th class="table-plus">Username</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    <th>Date of Birth</th>
+                    <th>Bio</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in customers %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="table-plus">
+                        <div class="name-avatar d-flex align-items-center">
+                            <div class="avatar mr-2 flex-shrink-0">
+                                <img src="{{ user.profile.image.url }}" class="shadow" width="40" height="40"
+                                    alt="{{ user.username }}" />
+                            </div>
+                            <div class="txt">
+                                <div class="weight-600">{{ user.username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ user.first_name }} {{ user.last_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.profile.get_sex_display }}</td>
+                    <td>{{ user.profile.dob }}</td>
+                    <td>{{ user.profile.bio|truncatechars:40 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

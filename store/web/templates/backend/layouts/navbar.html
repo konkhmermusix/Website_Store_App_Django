@@ -1,0 +1,80 @@
+{% load static %}
+
+<div class="header">
+    <div class="header-left">
+        <div class="menu-icon bi bi-list"></div>
+        <div class="search-toggle-icon bi bi-search" data-toggle="header_search"></div>
+        <div class="header-search">
+            <form method="get" action="{% url 'search_all' %}" enctype="multipart/form-data">
+                <div class="form-group mb-0">
+                    <div class="d-flex align-items-center">
+                        <i class="dw dw-search2 search-icon mr-2"></i>
+                        <input type="text" name="query" class="form-control search-input mr-2"
+                            placeholder="Search by name, phone, email, payment method..."
+                            value="{{ request.GET.query }}">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="dashboard-setting user-notification">
+            <div class="dropdown">
+                <a class="dropdown-toggle no-arrow" href="javascript:;" data-toggle="right-sidebar">
+                    <i class="dw dw-settings2"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="user-notification">
+            <div class="dropdown">
+                <a class="dropdown-toggle no-arrow" href="#" role="button" data-toggle="dropdown">
+                    <i class="icon-copy dw dw-notification"></i>
+                    {% if notifications_unread_count > 0 %}
+                    <span class="badge notification-active">{{ notifications_unread_count }}</span>
+                    {% endif %}
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <div class="notification-list mx-h-350 customscroll">
+                        <ul>
+                            {% for n in notifications %}
+                            <li>
+                                <a href="{% url 'notification_detail' n.id %}">
+                                    <img src="{{ request.user.profile.image.url }}"
+                                        onerror="this.onerror=null; this.src='{% static 'vendors/images/default.png' %}';"
+                                        alt="Profile Image" />
+                                    <strong>{{ request.user.first_name }} {{ request.user.last_name }} {{ n.title }}</strong>
+                                    <p class="text-muted small mb-0">{{ n.message|truncatechars:50 }}</p>
+                                    <small class="text-muted">{{ n.created_at|timesince }} ago</small>
+                                </a>
+                            </li>
+                            {% empty %}
+                            <li class="p-2 text-center text-muted">No notifications</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="user-info-dropdown">
+            <div class="dropdown">
+                <a class="dropdown-toggle" href="#" role="button" data-toggle="dropdown">
+                    <span class="user-icon">
+                        <img src="{{ user.profile.image.url }}"
+                            onerror="this.onerror=null; this.src='{% static 'vendors/images/default.png' %}';"
+                            alt="Profile" />
+                    </span>
+                    <span class="user-name">{{ request.user.first_name }} {{ request.user.last_name }}</span>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right dropdown-menu-icon-list">
+                    <a class="dropdown-item" href="{% url 'profile' %}"><i class="dw dw-user1"></i> Profile</a>
+                    <a class="dropdown-item" href="{% url 'setting' %}"><i class="dw dw-settings2"></i> Setting</a>
+                    <a class="dropdown-item" href="{% url 'logout' %}"><i class="dw dw-logout"></i> Log Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

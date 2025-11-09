@@ -1,0 +1,197 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<!-- Menu -->
+<div class="custom-border-bottom py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-0"><a href="{% url 'homepage' %}">Home</a> <span class="mx-2 mb-0">/</span>
+                <a href="{% url 'shop' %}">Shop</a> <span class="mx-2 mb-0">/</span>
+                <strong class="text-black">Search</strong>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Menu -->
+
+<!-- Shop Product -->
+<div class="site-section">
+    <div class="container">
+
+        <div class="row ">
+            <div class="col-md-9 order-1">
+
+                <div class="row align">
+                    <div class="col-md-12 mb-5">
+                        <div class="float-md-left">
+                            <h2 class="text-black h5">Shop All < {{ query }}>
+                            </h2>
+                        </div>
+                        <div class="d-flex">
+                            <!-- Category Dropdown -->
+                            <div class="dropdown mr-1 ml-md-auto">
+                                <button type="button" class="btn btn-white btn-sm dropdown-toggle px-4"
+                                    id="dropdownMenuOffset" data-toggle="dropdown" aria-haspopup="true"
+                                    aria-expanded="false">
+                                    Latest
+                                </button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuOffset">
+                                    {% for category in lastcategory %}
+                                    <a class="dropdown-item" href="?category={{ category.id }}">{{ category.name }}</a>
+                                    {% empty %}
+                                    <a class="dropdown-item disabled">No Categories</a>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <!-- Sorting Dropdown -->
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-white btn-sm dropdown-toggle px-4"
+                                    id="dropdownMenuReference" data-toggle="dropdown">Reference</button>
+                                <div class="dropdown-menu" aria-labelledby="dropdownMenuReference">
+                                    <a class="dropdown-item" href="?sort=relevance">Relevance</a>
+                                    <a class="dropdown-item" href="?sort=name_asc">Name, A to Z</a>
+                                    <a class="dropdown-item" href="?sort=name_desc">Name, Z to A</a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="?sort=price_low">Price, low to high</a>
+                                    <a class="dropdown-item" href="?sort=price_high">Price, high to low</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    {% for product in products %}
+                    <div class="col-lg-6 col-md-6 item-entry mb-4">
+                        <a href="{% url 'detail' id=product.id %}" class="product-item md-height bg-gray d-block">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                            {% else %}
+                            <img src="{% static 'images/default_product.png' %}" alt="Default Image" class="img-fluid">
+                            {% endif %}
+                        </a>
+                        <h2 class="item-title"><a href="">{{ product.name }}</a></h2>
+                        <strong class="item-price">${{ product.selling_price }}</strong>
+                        <strong class="item-price"><del>${{ product.original_price }}</del></strong>
+
+                        <div class="star-rating">
+                            {% for i in "12345" %}
+                            <span class="icon-star2 text-warning"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No products found.</p>
+                    {% endfor %}
+                </div>
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div class="site-block-27">
+                            <ul>
+                                {% if page_obj.has_previous %}
+                                <li>
+                                    <a
+                                        href="?page={{ page_obj.previous_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">&lt;</a>
+                                </li>
+                                {% endif %}
+                                {% for page in paginator.page_range %}
+                                {% if page == page_obj.number %}
+                                <li class="active"><span>{{ page }}</span></li>
+                                {% else %}
+                                <li><a
+                                        href="?page={{ page }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">{{
+                                        page }}</a>
+                                </li>
+                                {% endif %}
+                                {% endfor %}
+                                {% if page_obj.has_next %}
+                                <li>
+                                    <a
+                                        href="?page={{ page_obj.next_page_number }}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">&gt;</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="title-section mb-3">
+                    <h2 class="text-uppercase"><span class="d-block">Similar</span> Products</h2>
+                </div>
+                <div class="row mb-1">
+                    {% for product in similar_products %}
+                    <div class="col-lg-6 col-md-6 item-entry mb-4">
+                        <a href="{% url 'detail' id=product.id %}" class="product-item md-height bg-gray d-block">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                            {% else %}
+                            <img src="{% static 'images/default_product.png' %}" alt="Default Image" class="img-fluid">
+                            {% endif %}
+                        </a>
+                        <h2 class="item-title"><a href="{% url 'detail' id=product.id %}">{{ product.name }}</a></h2>
+                        <strong class="item-price">${{ product.selling_price }}</strong>
+                        <strong class="item-price"><del>${{ product.original_price }}</del></strong>
+                        <div class="star-rating">
+                            {% for i in "12345" %}
+                            <span class="icon-star2 text-warning"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No similar products found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-md-3 order-2 mb-5 mb-md-0">
+                <div class="border p-4 rounded mb-4">
+                    <h3 class="mb-3 h6 text-uppercase text-black d-block">Categories</h3>
+                    <ul class="list-unstyled mb-0">
+                        {% for category in categories %}
+                        <li class="mb-1 {% if request.GET.category == category.id|stringformat:" s" %}
+                            font-weight-bold{% endif %}">
+                            <a href="?category={{ category.id }}" class="d-flex">
+                                <span>{{ category.name }}</span>
+                                <span class="text-black ml-auto">({{ category.product_count }})</span>
+                            </a>
+                        </li>
+                        {% empty %}
+                        <li>No categories found.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Shop Product -->
+
+<!-- Discover The Collections -->
+<div class="site-section">
+    <div class="container">
+        <div class="title-section mb-5">
+            <h2 class="text-uppercase"><span class="d-block">Discover</span> The Collections</h2>
+        </div>
+        <div class="row align-items-stretch">
+            {% for category in categories_blog %}
+            <div class="col-lg-3">
+                <div class="product-item sm-height mb-4 bg-gray">
+                    <a href="{% url 'shop_by_category' category.id %}" class="product-category">
+                        {{ category.name }}<span>{{ category.product_count }}items</span>
+                    </a>
+
+                    {% if category.image %}
+                    <img src="{{ category.image.url }}" alt="{{ category.name }}" class="img-fluid">
+                    {% else %}
+                    <img src="{% static 'images/default_category.png' %}" alt="Default Image" class="img-fluid">
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- End Discover The Collections -->
+
+{% endblock %}

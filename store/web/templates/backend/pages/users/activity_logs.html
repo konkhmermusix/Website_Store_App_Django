@@ -1,0 +1,67 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Manage Users</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            User Activity Logs
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="card-box pb-10 mb-4">
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>User_id</th>
+                    <th class="table-plus">Username</th>
+                    <th>Action</th>
+                    <th>Timestamp</th>
+                    <th>IP Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ log.user.id }}</td>
+                    <td class="table-plus">
+                        <div class="name-avatar d-flex align-items-center">
+                            <div class="avatar mr-2 flex-shrink-0">
+                                <img src="{{ log.user.profile.image.url }}" class="shadow" width="40" height="40"
+                                    alt="{{ log.user.username }}" />
+                            </div>
+                            <div class="txt">
+                                <div class="weight-600">{{ log.user.username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ log.action }}</td>
+                    <td>{{ log.timestamp|date:"Y-m-d H:i:s" }}</td>
+                    <td>{{ log.ip_address }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No activity logs found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

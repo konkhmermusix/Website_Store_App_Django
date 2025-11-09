@@ -1,0 +1,27 @@
+{% load static %}
+{% load tz %}
+
+<head>
+    {% include 'backend/layouts/head.html' %}
+</head>
+
+<body>
+
+    {% include 'backend/layouts/loadingpage.html' %}
+    {% include 'backend/layouts/navbar.html' %}
+    {% include 'backend/layouts/sidebarright.html' %}
+    {% include 'backend/layouts/sidebarleft.html' %}
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+        <div class="xs-pd-20-10 pd-ltr-20">
+
+            {% block content %}{% endblock %}
+
+            {% include 'backend/layouts/contentfooter.html' %}
+        </div>
+    </div>
+
+    {% include 'backend/layouts/footer.html' %}
+</body>

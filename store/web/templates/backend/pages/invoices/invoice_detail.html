@@ -1,0 +1,355 @@
+{% extends 'backend/base.html' %}
+{% load mymath %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="title">
+                <h4>invoice</h4>
+            </div>
+            <nav aria-label="breadcrumb" role="navigation">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'listinvoice' %}">List Invoices</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        Invoice
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="card-box pb-10 mb-4">
+    <div class="h5 py-3 px-3 mb-0 d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">Review Invoice</h3>
+        <div class="d-flex align-items-center">
+            <a href="#" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#printModal">
+                <i class="bi bi-printer mr-2"></i>Print
+            </a>
+        </div>
+    </div>
+    <hr>
+    <div class="p-4 mb-5">
+        <div class="text-center">
+            <h3 class="text-primary">SHOP MAX</h3>
+            <h4 class="text-center mb-3 weight-600 text-primary">INVOICE</h4>
+        </div>
+        <div class="row pb-10">
+            <div class="col-md-6">
+                <p class="font-14 mb-5"><strong class="weight-600">Dear, {{ order.first_name }} {{ order.last_name }}
+                    </strong></p>
+                <p class="font-14 mb-5">
+                    Phone: <strong class="weight-600">{{ order.phone }}</strong>
+                </p>
+                <p class="font-14 mb-5">
+                    Date Issued: <strong class="weight-600">{{ order.created_at|date:"Y-m-d H:i" }}</strong>
+                </p>
+                <p class="font-14 mb-5">
+                    Invoice No: <strong class="weight-600">SHOPMAX {{ order.id }}</strong>
+                </p>
+            </div>
+            <div class="col-md-6">
+                <div class="text-right">
+                    <p class="font-14 mb-5 ">Address: {{ shipping.address }}</p>
+                    <p class="font-14 mb-5 ">Country: {{ shipping.country }}</p>
+                    <p class="font-14 mb-5 ">Postal Code: {{ shipping.postal_code }}</p>
+                    <p class="font-14 mb-5 ">Phone: {{ order.phone }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="invoice-desc">
+            <p class="mt-2 text-primary">Order Info</p>
+            <div class="invoice-desc-head clearfix">
+                <div class="invoice-sub">Email</div>
+                <div class="invoice-rate">Address</div>
+                <div class="invoice-rate">Country</div>
+                <div class="invoice-rate">Note</div>
+            </div>
+            <div>
+                <ul>
+                    <li class="clearfix">
+                        <div class="invoice-sub">{{ order.email }}</div>
+                        <div class="invoice-rate">{{ order.address }}</div>
+                        <div class="invoice-rate">{{ order.country|default:"-" }}</div>
+                        <div class="invoice-rate">{{ order.note|default:"-" }}</div>
+                    </li>
+                </ul>
+            </div>
+            <p class="mt-2 text-primary">Shipping Info</p>
+            <div class="invoice-desc-head clearfix">
+                <div class="invoice-sub">Email</div>
+                <div class="invoice-rate">Address</div>
+                <div class="invoice-rate">Country</div>
+                <div class="invoice-rate">Postal Code</div>
+            </div>
+            <div>
+                <ul>
+                    <li class="clearfix">
+                        <div class="invoice-sub">{{ order.email }}</div>
+                        <div class="invoice-rate">{{ shipping.address }}</div>
+                        <div class="invoice-rate">{{ shipping.country|default:"-" }}</div>
+                        <div class="invoice-rate">{{ shipping.postal_code|default:"-" }}</div>
+                    </li>
+                </ul>
+            </div>
+            <p class="mt-2 text-primary">Order Items</p>
+            <div class="invoice-desc-head clearfix">
+                <div class="invoice-sub">Product</div>
+                <div class="invoice-rate">Price</div>
+                <div class="invoice-hours">Qty</div>
+                <div class="invoice-subtotal">Subtotal</div>
+            </div>
+            <div>
+                <ul>
+                    {% for item in items %}
+                    <li class="clearfix">
+                        <div class="invoice-sub">{{ item.product.name }}</div>
+                        <div class="invoice-rate">${{ item.price }}</div>
+                        <div class="invoice-hours">{{ item.quantity }}</div>
+                        <div class="invoice-subtotal">
+                            <span class="weight-600">${{ item.subtotal|floatformat:2 }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <p class="mt-2 text-primary">Payment Info</p>
+            <div class="invoice-desc-head clearfix">
+                <div class="invoice-sub">Payment</div>
+                <div class="invoice-rate">Status</div>
+                <div class="invoice-subtotal">Total Due</div>
+            </div>
+            <div>
+                <ul>
+                    <li class="clearfix">
+                        <div class="invoice-sub">
+                            {% if payment %}
+                            <p class="font-14 mb-5">
+                                <strong class="weight-600">{{ payment.payment_method }}</strong>
+                            </p>
+                            {% else %}
+                            <p class="text-danger">No payment info</p>
+                            {% endif %}
+                        </div>
+                        <div class="invoice-rate  weight-600">
+                            {% if payment and payment.paid %}
+                            Paid
+                            {% else %}
+                            Unpaid
+                            {% endif %}
+                        </div>
+                        <div class="invoice-subtotal">
+                            <span class="weight-600 font-20 text-danger">
+                                ${{ order.total_amount }}</span>
+                        </div>
+                    </li>
+                </ul>
+                {% if payment.qr_image %}
+                <p class="font-14 mb-5">
+                    <img src="{{ payment.qr_image.url }}" width="100" />
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        <h4 class="text-center">Thank You!!</h4>
+        <div class="border-top pt-3">
+            <div class="row  pl-4">
+                <div class="col-md-12">
+                    <p class="text-muted small mb-2">
+                        <strong>Note:</strong> Please keep this invoice for your records. If you have any questions
+                        regarding
+                        your order, please contact our support team.
+                    </p>
+                    <p class="text-center text-secondary small">
+                        &copy; {{ now|date:"Y" }} <strong>Shop Max</strong>. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="printModal" tabindex="-1" aria-labelledby="printModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg"> <!-- អាចផ្លាស់ប្តូរទំហំ modal -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="printModalLabel">Print Preview</h5>
+                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="printContent">
+                    <div class="p-4 mb-5">
+                        <div class="text-center">
+                            <h3 class="text-primary">SHOP MAX</h3>
+                            <h4 class="text-center mb-3 weight-600 text-primary">INVOICE</h4>
+                        </div>
+                        <div class="row justify-content-center text-center text-md-left pb-4">
+                            <div class="col-12 col-md-6 mb-3 mb-md-0">
+                                <p class="font-14 mb-2">
+                                    <strong class="weight-600">Dear, {{ order.first_name }} {{ order.last_name }}</strong>
+                                </p>
+                                <p class="font-14 mb-2">
+                                    Phone: <strong class="weight-600">{{ order.phone }}</strong>
+                                </p>
+                                <p class="font-14 mb-2">
+                                    Date Issued: <strong class="weight-600">{{ order.created_at|date:"Y-m-d H:i" }}</strong>
+                                </p>
+                                <p class="font-14 mb-2">
+                                    Invoice No: <strong class="weight-600">SHOPMAX {{ order.id }}</strong>
+                                </p>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="text-md-right">
+                                    <p class="font-14 mb-2">Address: {{ shipping.address }}</p>
+                                    <p class="font-14 mb-2">Country: {{ shipping.country }}</p>
+                                    <p class="font-14 mb-2">Postal Code: {{ shipping.postal_code }}</p>
+                                    <p class="font-14 mb-2">Phone: {{ order.phone }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-desc">
+                            <p class="mt-2 text-primary">Order Info</p>
+                            <div class="invoice-desc-head clearfix">
+                                <div class="invoice-sub">Email</div>
+                                <div class="invoice-rate">Address</div>
+                                <div class="invoice-rate">Country</div>
+                                <div class="invoice-rate">Note</div>
+                            </div>
+                            <div>
+                                <ul>
+                                    <li class="clearfix">
+                                        <div class="invoice-sub">{{ order.email }}</div>
+                                        <div class="invoice-rate">{{ order.address }}</div>
+                                        <div class="invoice-rate">{{ order.country|default:"-" }}</div>
+                                        <div class="invoice-rate">{{ order.note|default:"-" }}</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p class="mt-2 text-primary">Shipping Info</p>
+                            <div class="invoice-desc-head clearfix">
+                                <div class="invoice-sub">Email</div>
+                                <div class="invoice-rate">Address</div>
+                                <div class="invoice-rate">Country</div>
+                                <div class="invoice-rate">Postal Code</div>
+                            </div>
+                            <div>
+                                <ul>
+                                    <li class="clearfix">
+                                        <div class="invoice-sub">{{ order.email }}</div>
+                                        <div class="invoice-rate">{{ shipping.address }}</div>
+                                        <div class="invoice-rate">{{ shipping.country|default:"-" }}</div>
+                                        <div class="invoice-rate">{{ shipping.postal_code|default:"-" }}</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <p class="mt-2 text-primary">Order Items</p>
+                            <div class="invoice-desc-head clearfix">
+                                <div class="invoice-sub">Product</div>
+                                <div class="invoice-rate">Price</div>
+                                <div class="invoice-hours">Qty</div>
+                                <div class="invoice-subtotal">Subtotal</div>
+                            </div>
+                            <div>
+                                <ul>
+                                    {% for item in items %}
+                                    <li class="clearfix">
+                                        <div class="invoice-sub">{{ item.product.name }}</div>
+                                        <div class="invoice-rate">${{ item.price }}</div>
+                                        <div class="invoice-hours">{{ item.quantity }}</div>
+                                        <div class="invoice-subtotal">
+                                            <span class="weight-600">${{ item.subtotal|floatformat:2 }}</span>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <p class="mt-2 text-primary">Payment Info</p>
+                            <div class="invoice-desc-head clearfix">
+                                <div class="invoice-sub">Payment</div>
+                                <div class="invoice-rate">Status</div>
+                                <div class="invoice-subtotal">Total Due</div>
+                            </div>
+                            <div>
+                                <ul>
+                                    <li class="clearfix">
+                                        <div class="invoice-sub">
+                                            {% if payment %}
+                                            <p class="font-14 mb-5">
+                                                <strong class="weight-600">{{ payment.payment_method }}</strong>
+                                            </p>
+                                            {% else %}
+                                            <p class="text-danger">No payment info</p>
+                                            {% endif %}
+                                        </div>
+                                        <div class="invoice-rate  weight-600">
+                                            {% if payment and payment.paid %}
+                                            Paid
+                                            {% else %}
+                                            Unpaid
+                                            {% endif %}
+                                        </div>
+                                        <div class="invoice-subtotal">
+                                            <span class="weight-600 font-20 text-danger">
+                                                ${{ order.total_amount }}</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                                {% if payment.qr_image %}
+                                <p class="font-14 mb-5">
+                                    <img src="{{ payment.qr_image.url }}" width="100" />
+                                </p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <h4 class="text-center">Thank You!!</h4>
+                        <div class="border-top pt-3">
+                            <div class="row  pl-4">
+                                <div class="col-md-12">
+                                    <p class="text-muted small mb-2">
+                                        <strong>Note:</strong> Please keep this invoice for your records. If you have
+                                        any questions
+                                        regarding
+                                        your order, please contact our support team.
+                                    </p>
+                                    <p class="text-center text-secondary small">
+                                        &copy; {{ now|date:"Y" }} <strong>Shop Max</strong>. All rights reserved.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="printDiv('printContent')">Print Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function printDiv(divId) {
+        const printContents = document.getElementById(divId).innerHTML;
+        const originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+        location.reload();
+    }
+
+</script>
+
+{% endblock %}

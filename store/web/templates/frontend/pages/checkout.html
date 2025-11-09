@@ -1,0 +1,278 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Menu -->
+<div class="bg-light py-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 mb-0"><a href="{% url 'homepage' %}">Home</a> <span class="mx-2 mb-0">/</span> <a
+          href="{% url 'cart' %}">Cart</a> <span class="mx-2 mb-0">/</span> <strong class="text-black">Checkout</strong>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Menu -->
+
+<!-- Checkout -->
+<div class="site-section">
+  <div class="container">
+    <form method="POST" action="{% url 'checkout' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="row mb-5">
+        <div class="col-md-12">
+          <div class="border p-4 rounded" role="alert">
+            Returning customer? <a href="{% url 'login_user' %}">Click here</a> to login
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-5 mb-md-0">
+          <h2 class="h3 mb-3 text-black">Billing Details</h2>
+          <div class="p-3 p-lg-5 border">
+            <div class="form-group">
+              <select id="c_country" class="form-control" name="billing_country">
+                <option value="1">Select a Country *</option>
+                <option value="2">Cambodia</option>
+                <option value="3">Thai Land</option>
+                <option value="4">Load</option>
+                <option value="5">Vatname</option>
+              </select>
+            </div>
+            <div class="form-group row">
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_fname" name="c_fname" placeholder="First Name *">
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_lname" name="c_lname" placeholder="Last Name *">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-12">
+                <input type="text" class="form-control" id="c_companyname" name="c_companyname"
+                  placeholder="Company Name *">
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-12">
+                <input type="text" class="form-control" id="c_address" name="c_address" placeholder="Street address *">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Apartment, suite, unit etc. (optional)">
+            </div>
+
+            <div class="form-group row">
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_state_country" name="billing_state"
+                  placeholder="State / Country *">
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_postal_zip" name="billing_postal_code"
+                  placeholder="Posta / Zip *">
+              </div>
+            </div>
+
+            <div class="form-group row mb-5">
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_email_address" name="c_email_address"
+                  placeholder="Email Address *">
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="form-control" id="c_phone" name="c_phone" placeholder="Phone Number *">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ship_to_diff" class="text-black" data-toggle="collapse" href="#ship_different_address"
+                role="button" aria-expanded="false" aria-controls="ship_different_address">
+                <input type="checkbox" value="1" id="ship_to_diff" name="ship_to_diff"> Ship To A Different Address?
+              </label>
+              <div class="collapse" id="ship_different_address">
+                <div class="py-2">
+
+                  <div class="form-group">
+                    <select id="shipping_country" class="form-control" name="shipping_country">
+                      <option value="1">Select a Country</option>
+                      <option value="Cambodia">Cambodia</option>
+                      <option value="Thailand">Thailand</option>
+                      <option value="Laos">Laos</option>
+                      <option value="Vietnam">Vietnam</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="shipping_fname" name="shipping_fname"
+                        placeholder="First Name *">
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="shipping_lname" name="shipping_lname"
+                        placeholder="Last Name *">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-md-12">
+                      <input type="text" class="form-control" id="shipping_companyname" name="shipping_companyname"
+                        placeholder="Company Name *">
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-md-12">
+                      <input type="text" class="form-control" id="shipping_address" name="shipping_address"
+                        placeholder="Street address *">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <input type="text" class="form-control" id="shipping_apartment" name="shipping_apartment"
+                      placeholder="Apartment, suite, unit etc. (optional)">
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="shipping_state" name="shipping_state"
+                        placeholder="State / Country *">
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="shipping_postal_code" name="shipping_postal_code"
+                        placeholder="Postal / Zip *">
+                    </div>
+                  </div>
+
+                  <div class="form-group row mb-5">
+                    <div class="col-md-6">
+                      <input type="email" class="form-control" id="shipping_email" name="shipping_email"
+                        placeholder="Email Address *">
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="shipping_phone" name="shipping_phone"
+                        placeholder="Phone Number *">
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <textarea name="billing_note" id="c_order_notes" cols="30" rows="5" class="form-control"
+                placeholder="Write your notes here..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="row mb-5">
+            <div class="col-md-12">
+              <h2 class="h3 mb-3 text-black">Your Order</h2>
+              <div class="p-3 p-lg-5 border">
+                <table class="table site-block-order-table mb-5">
+                  <thead>
+                    <th>Product</th>
+                    <th>Total</th>
+                  </thead>
+                  <tbody>
+                    {% for cart in cart_items %}
+                    <tr>
+                      <td>{{ cart.product.name }} <strong class="mx-2">x</strong> {{ cart.quantity }}</td>
+                      <td>${{ cart.product.selling_price }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                      <td class="text-black font-weight-bold"><strong>Cart Subtotal</strong></td>
+                      <td class="text-black">${{ total }}</td>
+                    </tr>
+                    <tr>
+                      <td class="text-black font-weight-bold"><strong>Order Total</strong></td>
+                      <td class="text-black font-weight-bold"><strong>${{ total }}</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="p-3 mb-3">
+                  <!-- Customer Info -->
+                  <div class="row mb-2">
+                    <div class="col-6 ">
+                      <input type="text" class="form-control" name="first_name" placeholder="First Name" required>
+                    </div>
+                    <div class="col-6 ">
+                      <input type="text" class="form-control" name="last_name" placeholder="Last Name" required>
+                    </div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 ">
+                      <input type="email" class="form-control" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="col-6 ">
+                      <input type="text" class="form-control" name="phone" placeholder="Phone" required>
+                    </div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 ">
+                      <textarea name="address" class="form-control" rows="2" placeholder="Address"></textarea>
+                    </div>
+                    <div class="col-6 ">
+                      <!-- QR Code Select or Upload -->
+                      <select name="payment_method" class="form-control" id="payment_method" required>
+                        <option>Select</option>
+                        {% for method in payment_methods %}
+                        <option value="{{ method.id }}">{{ method.name }}</option>
+
+                        {% endfor %}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 ">
+                      <label>Upload QR Slip:</label>
+                      <input type="file" class="form-control" name="qr_image" accept="image/*" required>
+                    </div>
+                    <div class="col-6">
+                      <div id="qr-preview">
+                        <!-- QR Image will show here -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Place Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const paymentSelect = document.getElementById("payment_method");
+    const qrPreview = document.getElementById("qr-preview");
+
+    const qrData = {
+      {% for method in payment_methods %}
+    "{{ method.id }}": "{{ method.qr_image.url|default:'' }}"{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  };
+
+  paymentSelect.addEventListener("change", function () {
+    const selectedId = this.value;
+    const imgSrc = qrData[selectedId];
+    if (imgSrc) {
+      qrPreview.innerHTML = `<img src="${imgSrc}" alt="QR Code" style="max-width:100%; height:auto;" />`;
+    } else {
+      qrPreview.innerHTML = '';
+    }
+  });
+  });
+</script>
+{% endblock %}
+{% endblock %}

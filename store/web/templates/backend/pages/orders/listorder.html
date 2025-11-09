@@ -1,0 +1,177 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Product</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            List Order
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-box pb-10 mb-4">
+        <div class="h5 pd-20 mb-0">Recent Orders</div>
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th class="table-plus">Customer</th>
+                    <th>Phone</th>
+                    <th>Total Amount</th>
+                    <th>Paid</th>
+                    <th>Order Date</th>
+                    <th class="datatable-nosort">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td class="table-plus">
+                        <div class="name-avatar d-flex align-items-center">
+                            <div class="avatar mr-2 flex-shrink-0">
+                                {% if order.user.profile %}
+                                <img src="{{ order.user.profile.image.url }}" class="border-radius-100 shadow"
+                                    width="40" height="40" alt="User Image">
+                                {% else %}
+                                <img src="{% static 'vendors/images/default-user.jpg' %}"
+                                    class="border-radius-100 shadow" width="50" height="50" alt="User Image">
+                                {% endif %}
+                            </div>
+                            <div class="txt">
+                                <div class="weight-600">{{ order.first_name }} {{ order.last_name }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ order.phone }}</td>
+                    <td>${{ order.total_amount }}</td>
+                    <td>
+                        {% if order.is_paid %}
+                        <span class="badge badge-success">Paid</span>
+                        {% else %}
+                        <span class="badge badge-warning">Unpaid</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ order.created_at|date:"d M Y" }}</td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="{% url 'edit_order' order.id %}" data-color="#265ed7" data-bs-toggle="modal"
+                                data-bs-target="#editModal{{ order.id }}">
+                                <i class="icon-copy dw dw-edit2"></i></a>
+                            <a href="{% url 'invoice_detail' order.id %}" data-color="#26ee23"><i
+                                    class="icon-copy dw dw-eye"></i></a>
+                            <a href="{% url 'delete_order' order.id %}" data-color="#e95959"><i
+                                    class="icon-copy dw dw-delete-3"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Edit Modal -->
+                <div class="modal fade" id="editModal{{ order.id }}" tabindex="-1" aria-labelledby="editModalLabel{{ order.id }}"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <form method="POST" action="{% url 'edit_order' order.id %}" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="editModalLabel{{ order.id }}">Edit Order #{{ order.id }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row g-3">
+                                        <div class="col-lg-4">
+                                            <input type="text" name="first_name" class="form-control" value="{{ order.first_name }}"
+                                                placeholder="First Name">
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="text" name="last_name" class="form-control" value="{{ order.last_name }}"
+                                                placeholder="Last Name">
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <input type="email" name="email" class="form-control" value="{{ order.email }}"
+                                                placeholder="Email">
+                                        </div>
+                                    </div>
+                
+                                    <div class="row g-3 mt-2">
+                                        <div class="col-lg-3">
+                                            <input type="text" name="phone" class="form-control" value="{{ order.phone }}"
+                                                placeholder="Phone">
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <input type="text" name="country" class="form-control" value="{{ order.country }}"
+                                                placeholder="Country">
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <input type="text" name="state" class="form-control" value="{{ order.state }}"
+                                                placeholder="State">
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <input type="text" name="postal_code" class="form-control" value="{{ order.postal_code }}"
+                                                placeholder="Postal Code">
+                                        </div>
+                                    </div>
+                
+                                    <div class="row g-3 mt-3">
+                                        <div class="col-lg-6">
+                                            <textarea name="address" class="form-control" rows="2"
+                                                placeholder="Address">{{ order.address }}</textarea>
+                                        </div>
+                
+                                        {% if order.payment %}
+                                        <div class="col-lg-3">
+                                            <input type="text" name="payment_method" class="form-control"
+                                                value="{{ order.payment.payment_method }}" placeholder="Payment Method">
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <input type="file" name="qr_image" class="form-control" accept="image/*">
+                                        </div>
+                                    </div>
+                
+                                    <div class="row g-3 mt-3">
+                                        <div class="col-lg-6">
+                                            <textarea name="note" class="form-control" rows="3"
+                                                placeholder="Note">{{ order.note }}</textarea>
+                                        </div>
+                
+                                        <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center">
+                                            {% if order.payment.qr_image %}
+                                            <img src="{{ order.payment.qr_image.url }}" alt="QR Image" class="img-fluid mb-3"
+                                                style="max-width: 100%;">
+                                            {% endif %}
+                                            <div class="form-check">
+                                                <input type="checkbox" name="is_paid" value="1" class="form-check-input"
+                                                    id="is_paid_{{ order.id }}" {% if order.is_paid %}checked{% endif %}>
+                                                <label class="form-check-label" for="is_paid_{{ order.id }}">Mark as Paid</label>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-primary">Update Order</button>
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

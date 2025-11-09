@@ -1,0 +1,33 @@
+{% load static %}
+{% load tz %}
+
+<head>
+    <!-- header -->
+    {% include 'frontend/layouts/csshead.html' %}
+    <!-- end header -->
+</head>
+
+<body>
+    <div class="site-wrap">
+        <!-- site-navbar -->
+        {% include 'frontend/layouts/navbar.html' %}
+        <!-- site-navbar -->
+
+        <!-- slide show  -->
+        {% include 'frontend/layouts/slideshowhead.html' %}
+        <!-- end slide show  -->
+
+        <!-- content -->
+        {% block content %}{% endblock %}
+        <!-- end content -->
+
+        <!-- footer -->
+        {% include 'frontend/layouts/footer.html' %}
+        <!-- end footer -->
+    </div>
+    <!-- js -->
+    {% include 'frontend/layouts/jsfooter.html' %}
+    <!-- end js -->
+</body>
+
+</html>

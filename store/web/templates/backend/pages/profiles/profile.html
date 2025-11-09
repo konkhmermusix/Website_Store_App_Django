@@ -1,0 +1,173 @@
+{% extends "backend/base.html" %}
+{% load static %}
+
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+    {{ message }}
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-12 col-sm-12">
+            <div class="title">
+                <h4>Profile</h4>
+            </div>
+            <nav aria-label="breadcrumb" role="navigation">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        Profile
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-12 mb-30">
+        <div class="pd-20 card-box height-100-p">
+            <div class="profile-photo">
+                <a href="modal" data-toggle="modal" data-target="#modal" class="edit-avatar"><i
+                        class="icon-copy dw dw-eye"></i></a>
+                <img src="{{ profile.image.url }}" alt="" class="avatar-photo" />
+                <div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel"
+                    aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content">
+                            <div class="modal-body pd-5">
+                                <div class="img-container">
+                                    <img id="image" src="{{ profile.image.url }}" alt="Picture" />
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h5 class="text-center h5 mb-0">{{ profile.user.first_name }} {{ profile.user.last_name }}</h5>
+            <p class="text-center text-muted font-14">
+                {{ profile.bio|default:"No bio provided." }}
+            </p>
+            <div class="profile-info">
+                <h5 class="mb-20 h5 text-blue">Information</h5>
+                <ul>
+                    <li><span>Email:</span> {{ profile.user.email }}</li>
+                    <li><span>Username:</span> {{ profile.user.username }}</li>
+                    <li><span>Sex:</span> {{ profile.user.profile.sex|default:"N/A" }}</li>
+                    <li><span>Date of Birth:</span> {{ profile.user.profile.dob|default:"N/A" }}</li>
+                    <li><span>Bio:</span> {{ profile.user.profile.bio|linebreaksbr }}</li>
+                </ul>
+            </div>
+            <div class="profile-social">
+                <h5 class="mb-20 h5 text-blue">Social Links</h5>
+                <ul class="clearfix">
+                    <li><a href="https://web.facebook.com/" class="btn" data-bgcolor="#3b5998" data-color="#ffffff"><i
+                                class="fa fa-facebook"></i></a></li>
+                    <li><a href="https://www.instagram.com/" class="btn" data-bgcolor="#f46f30" data-color="#ffffff"><i
+                                class="fa fa-instagram"></i></a></li>
+                    <li><a href="https://www.google.com/" class="btn" data-bgcolor="#db4437" data-color="#ffffff"><i
+                                class="fa fa-google-plus"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-8 col-lg-8 col-md-8 col-sm-12 mb-30">
+        <div class="card-box height-100-p overflow-hidden">
+            <div class="profile-tab height-100-p">
+                <div class="tab height-100-p">
+                    <ul class="nav nav-tabs customtab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-toggle="tab" href="#edit" role="tab">Edit Profile</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="edit" role="tabpanel">
+                            <div class="pd-20 profile-task-wrap">
+                                <div class="container pd-0">
+                                    <div class="profile-task-list pb-30">
+                                        <form method="POST" enctype="multipart/form-data">
+                                            {% csrf_token %}
+                                            <div class="modal-body pd-2">
+                                                <div class="task-list-form">
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">First Name</label>
+                                                        <div class="col-md-8">
+                                                            {{ user_form.first_name }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Last Name</label>
+                                                        <div class="col-md-8">
+                                                            {{ user_form.last_name }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Username</label>
+                                                        <div class="col-md-8">
+                                                            {{ user_form.username }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Email</label>
+                                                        <div class="col-md-8">
+                                                            {{ user_form.email }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Sex</label>
+                                                        <div class="col-md-8">
+                                                            {{ profile_form.sex }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Date of Birth</label>
+                                                        <div class="col-md-8">
+                                                            {{ profile_form.dob }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Bio</label>
+                                                        <div class="col-md-8">
+                                                            {{ profile_form.bio }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-md-4">Profile Picture</label>
+                                                        <div class="col-md-8">
+                                                            {{ profile_form.image }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-dismiss="modal">Close</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

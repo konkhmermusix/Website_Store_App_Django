@@ -1,0 +1,174 @@
+{% extends 'backend/base.html' %}
+
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Manage Users</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            List Admin User
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="card-box pb-10 mb-4">
+        <table class="data-table table nowrap">
+            <thead>
+                <tr>
+                    <th class="table-plus">Username</th>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Joined Date</th>
+                    <th>Active</th>
+                    <th class="datatable-nosort">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td class="table-plus">
+                        <div class="name-avatar d-flex align-items-center">
+                            <div class="avatar mr-2 flex-shrink-0">
+                                <img src="{{ user.profile.image.url }}" class="shadow" width="40" height="40"
+                                    alt="{{ user.username }}" />
+                            </div>
+                            <div class="txt">
+                                <div class="weight-600">{{ user.username }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.get_full_name }}</td>
+                    <td>{{ user.date_joined|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        {% if user.is_active %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#editUserModal{{ user.id }}"
+                                data-color="#265ed7">
+                                <i class="icon-copy dw dw-edit2"></i>
+                            </a>
+                            <a href="" data-bs-toggle="modal" data-bs-target="#viewUserModal{{ user.id }}"
+                                data-color="#28a745" title="View">
+                                <i class="icon-copy dw dw-eye"></i>
+                            </a>
+                            <a href="{% url 'delete_user' user.id %}"
+                                onclick="return confirm('Are you sure you want to delete this user?')"
+                                class="text-danger" title="Delete" data-color="#e95959">
+                                <i class="icon-copy dw dw-delete-3"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Modal -->
+                <div class="modal fade" id="editUserModal{{ user.id }}" tabindex="-1"
+                    aria-labelledby="editUserModalLabel{{ user.id }}" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <form method="post" action="{% url 'update_admin_user' user.id %}">
+                                {% csrf_token %}
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="editUserModalLabel{{ user.id }}">Edit Admin User</h5>
+                                    <button type="button" class="btn btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label>Username</label>
+                                        <input type="text" name="username" value="{{ user.username }}"
+                                            class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Email</label>
+                                        <input type="email" name="email" value="{{ user.email }}" class="form-control"
+                                            required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>First Name</label>
+                                        <input type="firstname" name="first_name" value="{{ user.first_name }}"
+                                            class="form-control" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label>Last Name</label>
+                                        <input type="lastname" name="last_name" value="{{ user.last_name }}"
+                                            class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Modal -->
+                <div class="modal fade" id="viewUserModal{{ user.id }}" tabindex="-1"
+                    aria-labelledby="viewUserModalLabel{{ user.id }}" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="viewUserModalLabel{{ user.id }}">User Info</h5>
+                                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-lg-3">
+                                        <img src="{{ user.profile.image.url }}" class="rounded-circle mb-3" width="120"
+                                            height="120" alt="User Image">
+                                    </div>
+                                    <div class="col-lg-9">
+                                        <p><strong>Username:</strong> {{ user.username }}</p>
+                                        <p><strong>Email:</strong> {{ user.email }}</p>
+                                        <p><strong>Group:</strong>
+                                            {% if user.groups.all %}
+                                            {{ user.groups.first.name }}
+                                            {% else %}
+                                            None
+                                            {% endif %}
+                                        </p>
+                                        <p><strong>Date Joined:</strong> {{ user.date_joined|date:"Y-m-d H:i" }}</p>
+                                        <p><strong>Is Active:</strong> {{ user.is_active }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center">No admin users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock %}

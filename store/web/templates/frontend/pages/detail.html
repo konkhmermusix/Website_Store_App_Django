@@ -1,0 +1,105 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Menu -->
+<div class="bg-light py-3">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 mb-0"><a href="{% url 'homepage' %}">Home</a> <span class="mx-2 mb-0">/</span>
+        <a href="{% url 'shop' %}">Shop</a> <span class="mx-2 mb-0">/</span>
+        <strong class="text-black">{{ product.name }}</strong>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Menu  -->
+
+<!-- Product Detail -->
+<div class="site-section">
+  <div class="container">
+    <div class="row">
+      <!-- Product Image -->
+      <div class="col-md-6">
+        <div class="item-entry">
+          <a href="#" class="product-item md-height bg-gray d-block">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">
+            {% else %}
+            <img src="{% static 'images/default_product.png' %}" class="img-fluid" alt="Default Image">
+            {% endif %}
+          </a>
+        </div>
+      </div>
+      <!-- Product Details -->
+      <div class="col-md-6">
+        <h2 class="text-black">{{ product.name }}</h2>
+        <p class="text-primary h4"><strong class="text-primary h4 me-2">Price:</strong>
+          ${{ product.selling_price }} <br>
+          <del class="text-muted">${{ product.original_price }}</del>
+        </p>
+        <div class="star-rating mb-3">
+          {% with avg=product.avg_rating|default:0 %}
+          {% for i in "12345" %}
+          {% if forloop.counter <= avg %} <span class="text-warning">&#9733;</span>
+            {% else %}
+            <span class="text-muted">&#9734;</span>
+            {% endif %}
+            {% endfor %}
+            <small class="ms-2">({{ avg|floatformat:1 }}/5.0)</small>
+            {% endwith %}
+        </div>
+        <!-- Add To Cart -->
+        <p>
+          <a href="{% url 'add_to_cart' product.id %}" class="buy-now btn btn-sm height-auto px-4 py-3 btn-primary">Add
+            To Cart</a>
+        </p>
+        <p>{{ product.description|safe }}</p>
+        <p>{{ product.detail|safe }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Product Detail -->
+
+<!-- Featured Products -->
+<div class="site-section">
+  <div class="container">
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-7 site-section-heading text-center pt-4">
+        <h2>Featured Products</h2>
+      </div>
+    </div>
+    <div class="row">
+      {% for product in featured_products %}
+      <div class="col-lg-4 col-md-6 item-entry mb-4">
+
+        <a href="{% url 'detail' id=product.id %}" class="product-item md-height bg-gray d-block">
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+          <img src="{% static 'default.png' %}" alt="Default Image">
+          {% endif %}
+        </a>
+        <h2 class="item-title"><a href="{% url 'detail' id=product.id %}">{{ product.name }}</a></h2>
+        <strong class="item-price">${{ product.selling_price }}</strong>
+        <strong class="item-price"><del>${{ product.original_price }}</del></strong>
+        <div class="star-rating">
+          {% with avg=product.avg_rating|default:0 %}
+          {% for i in "12345" %}
+          {% if forloop.counter <= avg %} <span class="text-warning">&#9733;</span> {# full star ★ #}
+            {% else %}
+            <span class="text-muted">&#9734;</span> {# empty star ☆ #}
+            {% endif %}
+            {% endfor %}
+            {% endwith %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- End Featured Products -->
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'frontend/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="custom-border-bottom py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-0"><a href="{% url 'homepage' %}">Home</a> <span class="mx-2 mb-0">/</span>
+                <strong class="text-black">Profile</strong>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="site-section">
+    <div class="container">
+        <div class="row">
+            <div class="title-section mb-5 col-12">
+                <h2 class="text-uppercase">My Profile</h2>
+            </div>
+        </div>
+        <ul class="nav nav-tabs mb-3" id="settingsTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="account-tab" data-bs-toggle="tab" href="#account" role="tab">Profile
+                    Information</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="account" role="tabpanel">
+                <div class=" mb-5 p-4">
+                    <div class="row justify-content-center text-center mt-4 mb-4">
+                        <img src="{{ profile.image.url }}"
+                            onerror="this.onerror=null;this.src='{% static 'vendors/images/default.png' %}';"
+                            alt="Profile Image" class="rounded-circle img-thumbnail mx-auto d-block"
+                            style="width: 150px; height: 150px; object-fit: cover;">
+
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <p><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                            <hr>
+                            <p><strong>Username:</strong> {{ user.username }}</p>
+                            <hr>
+                            <p><strong>Email:</strong> {{ user.email }}</p>
+                            <hr>
+                            <p><strong>Sex:</strong> {{ profile.get_sex_display }}</p>
+                            <hr>
+                            <p><strong>Date of Birth:</strong> {{ profile.dob }}</p>
+                            <hr>
+                            <p><strong>Bio:</strong> {{ profile.bio }}</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

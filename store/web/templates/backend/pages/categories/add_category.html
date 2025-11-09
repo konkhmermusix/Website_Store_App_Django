@@ -1,0 +1,90 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Category</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Add Category
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="card-box product-wrap mb-3">
+        <ul class="row">
+            <li class="col-lg-12 col-md-12 col-sm-12">
+                <div class="">
+                    <form method="POST" enctype="multipart/form-data" class="p-4">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-lg-6 mb-3">
+                                {{ form.name.label_tag }}
+                                {{ form.name }}
+                                {% for error in form.name.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                {{ form.slug.label_tag }}
+                                {{ form.slug }}
+                                {% for error in form.slug.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6 mb-3">
+                                {{ form.description.label_tag }}<br />
+                                {{ form.description|add_class:"form-control" }}
+                                {% for error in form.description.errors %}
+                                <div class="text-danger mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                {{ form.image.label_tag }}
+                                {{ form.image }}
+                                {% for error in form.image.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-lg-6 mb-3">
+                                {{ form.status.label_tag }}
+                                {{ form.status }}
+                                {% for error in form.status.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row p-3 mt-3">
+                            <div class="col text-right">
+                                <button type="reset" class="btn btn-secondary mr-2">
+                                    <i class="bi bi-x-circle mr-1"></i>Clear
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-plus-circle mr-1"></i> Create Category
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+{% endblock %}

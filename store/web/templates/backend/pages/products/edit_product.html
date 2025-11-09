@@ -1,0 +1,138 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block content %}
+
+<div class="min-height-200px">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Product</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Edit Product
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <div class="card-box pb-10 mb-4">
+        <div class="h5 px-4 py-3 mb-0 d-flex justify-content-between align-items-center border-bottom">
+            <h3>Edit Product &lt; {{ product.name }} &gt;</h3>
+            <a href="{% url 'list_product' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left mr-1"></i> Back to List
+            </a>
+        </div>
+        <form method="POST" enctype="multipart/form-data" class="p-4">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    {{ form.category.label_tag }}
+                    {{ form.category|add_class:"form-control" }}
+                    {% for error in form.category.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                    {{ form.name.label_tag }}
+                    {{ form.name|add_class:"form-control" }}
+                    {% for error in form.name.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    {{ form.description.label_tag }} <br />
+                    {{ form.description|add_class:"form-control"|safe }}
+                    {% for error in form.description.errors %}
+                    <div class="text-danger mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                    {{ form.detail.label_tag }} <br />
+                    {{ form.detail|add_class:"form-control"|safe }}
+                    {% for error in form.detail.errors %}
+                    <div class="text-danger mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    {{ form.slug.label_tag }}
+                    {{ form.slug|add_class:"form-control" }}
+                    {% for error in form.slug.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="col-lg-6 mb-3">
+                    {{ form.original_price.label_tag }}
+                    {{ form.original_price|add_class:"form-control" }}
+                    {% for error in form.original_price.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    {{ form.selling_price.label_tag }}
+                    {{ form.selling_price|add_class:"form-control" }}
+                    {% for error in form.selling_price.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-lg-6 mb-3">
+                    {{ form.image.label_tag }}
+                    {{ form.image|add_class:"form-control" }}
+                    {% if product.image %}
+                    <div class="mt-2">
+                        <label>Current Image:</label><br>
+                        <img src="{{ product.image.url }}" alt="Current Image" class="img-thumbnail"
+                            style="max-height: 130px;">
+                    </div>
+                    {% endif %}
+                    {% for error in form.image.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    {{ form.qty.label_tag }}
+                    {{ form.qty|add_class:"form-control" }}
+                    {% for error in form.qty.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-lg-6 mb-3">
+                    {{ form.status.label_tag }}
+                    {{ form.status|add_class:"form-select" }}
+                    {% for error in form.status.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="row p-3 mt-3">
+                <div class="col text-right">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-pencil-square mr-1"></i> Update Product
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load static %}
+{% load tz %}
+
+<head>
+    {% include 'backend/layouts/head.html'%}
+</head>
+
+<body>
+
+    <!-- loding -->
+    {% include 'backend/layouts/loadingpage.html' %}
+    <!-- end loading -->
+
+    <!-- navbar -->
+    {% include 'backend/layouts/navbar.html' %}
+    <!-- end navbar  -->
+
+    <!-- sidebar right -->
+    {% include 'backend/layouts/sidebarright.html' %}
+    <!-- end sidebar right -->
+
+    <!-- sidebar left -->
+    {% include 'backend/layouts/sidebarleft.html' %}
+    <!-- end sidebar left -->
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div class="main-container">
+        <div class="xs-pd-20-10 pd-ltr-20">
+            {% block content %}{% endblock %}
+
+            <!-- content footer -->
+            {% include 'backend/layouts/contentfooter.html'%}
+            <!-- end content footer -->
+        </div>
+    </div>
+
+    <!-- js footer -->
+    {% include 'backend/layouts/footer.html'%}
+    <!-- end js footer -->
+</body>

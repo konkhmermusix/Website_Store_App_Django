@@ -1,0 +1,106 @@
+{% extends 'backend/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-height-200px mb-4">
+    <div class="page-header">
+        <div class="row">
+            <div class="col-md-12 col-sm-12">
+                <div class="title">
+                    <h4>Search</h4>
+                </div>
+                <nav aria-label="breadcrumb" role="navigation">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item">
+                            <a href="{% url 'dashboard' %}">Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active" aria-current="page">
+                            Search {% if query %} {{ query }} {% endif %}
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <ul class="nav nav-tabs" id="searchTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders" type="button"
+                role="tab">
+                Orders
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button"
+                role="tab">
+                Products
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content" id="searchTabsContent">
+        <div class="tab-pane fade show active pt-3" id="orders" role="tabpanel">
+            <div class="accordion" id="orderAccordion">
+                {% for order in orders %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="heading{{ order.id }}">
+                        <button class="" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse{{ order.id }}" aria-expanded="false"
+                            aria-controls="collapse{{ order.id }}">
+                            Order #{{ order.id }} - {{ order.first_name }} {{ order.last_name }}
+                        </button>
+                    </h2>
+                    <div id="collapse{{ order.id }}" class="accordion-collapse collapse"
+                        aria-labelledby="heading{{ order.id }}" data-bs-parent="#orderAccordion">
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <div class="fw-bold">
+                                    Order #{{ order.id }} – {{ order.first_name }} {{ order.last_name }}
+                                </div>
+                                {{ order.email }} | {{ order.phone }}<br>
+                                <small class="text-muted">{{ order.created_at|date:"Y-m-d H:i" }}</small>
+                            </div>
+                            <span
+                                class="badge {% if order.is_paid %}bg-success{% else %}bg-warning text-dark{% endif %} rounded-pill">
+                                {% if order.is_paid %}Paid{% else %}Unpaid{% endif %}
+                            </span>
+                        </li>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="accordion-item">
+                    <p class="text-muted">No matching orders found.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="tab-pane fade pt-3" id="products" role="tabpanel">
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                            style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-muted">{{ product.category.name }}</p>
+                            <p><strong>${{ product.selling_price }}</strong></p>
+                            <span class="badge {% if product.status %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if product.status %}Active{% else %}Inactive{% endif %}
+                            </span>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{% url 'edit_product' product.id %}"
+                                class="btn btn-sm btn-outline-primary">Edit</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-md-4 col-lg-3 mb-4">
+                    <p class="text-muted mr-3">No matching products found.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
